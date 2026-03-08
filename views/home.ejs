@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL</title>
+  </head>
+  <body>
+  <% if (userRole == 'admin') { %>
+  <div style="background: yellow; padding: 10px; margin-bottom: 20px;">
+    ⚡ <a href="/admin"><strong>Admin Dashboard</strong></a> ⚡
+  </div>
+  <% } %>
+    <form action="/url/home" method="post">
+      <h2>Enter URL</h2>
+      <input type="text" placeholder="https://example.com" name="url" />
+      <button type="submit">Generate</button>
+    </form>
+    <% if(AllUrls && AllUrls.length>0){ %>
+    <h3>
+      Generated Link : <%const latestURL = AllUrls[AllUrls.length-1] %>
+      <a
+        target="_blank"
+        href="http://localhost:8000/url/<%= latestURL.shortId %>"
+        >http://localhost:8000/<%= latestURL.shortId %></a
+      >
+    </h3>
+
+    <%} %>
+    <table>
+      <tr>
+        <th>Link</th>
+        <th>Clicks</th>
+      </tr>
+      <% AllUrls.forEach(urls => { %>
+      <tr>
+        <td><%=urls.shortId%></td>
+        <td><%= urls.visitedHistory.length%></td>
+      </tr>
+      <% }); %>
+    </table>
+  </body>
+</html>

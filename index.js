@@ -1,0 +1,16 @@
+const express = require("express");
+const app = express();
+const staticRouter = require("./routes/staticRouter");
+const urlRouter = require("./routes/url");
+var cookieParser = require("cookie-parser");
+const db = require("./config/conn");
+const userRouter = require("./routes/user");
+const { verifyAuth } = require("./middlewares/auth");
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+db("mongodb://127.0.0.1:27017/URLAPP");
+app.set("view engine", "ejs");
+app.use("/", staticRouter);
+app.use("/user", userRouter);
+app.use("/url", urlRouter);
+app.listen(8000, console.log("Server Listening at port 8000"));

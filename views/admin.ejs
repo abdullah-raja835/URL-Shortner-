@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+  </head>
+  <body>
+    <h1>🔧 Admin Dashboard</h1>
+    <table border="1">
+      <tr>
+        <td>Name</td>
+        <td>Email</td>
+        <td>Role</td>
+      </tr>
+ <% Users.forEach(user => { %>
+        <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td> 
+            <td><%= user.role %></td>
+        </tr>
+        <% }); %>
+         <h2>All URLs</h2>
+    <table border="1">
+        <tr>
+            <th>Short ID</th>
+            <th>Original URL</th>
+            <th>Clicks</th>
+        </tr>
+        <% urls.forEach(url => { %>
+        <tr>
+            <td><%= url.shortId %></td>
+            <td><%= url.OriginalLink %></td>
+            <td><%= url.visitedHistory.length %></td>
+        </tr>
+        <% }); %>
+    </table>
+    
+    <br>
+    <a href="/home">← Back to Home</a>
+    </table>
+  </body>
+</html>
